@@ -1,0 +1,37 @@
+#!/bin/bash
+# Script final Niami adulte extrême
+# Tout-en-un : crée l'environnement, installe les dépendances, lance le clone
+
+# 1️⃣ Créer un environnement virtuel
+python3 -m venv niami_venv
+source niami_venv/bin/activate
+
+# 2️⃣ Créer app.py
+cat << 'EOF' > app.py
+import streamlit as st
+
+st.set_page_config(page_title="Niami Adulte", page_icon="🔥")
+st.title("Clone Niami Hyper-Adulte Extrême")
+
+# Interface simple
+st.write("Bienvenue sur ton clone Niami adulte !")
+
+# Exemple d'entrée utilisateur
+user_input = st.text_input("Tape quelque chose :")
+if user_input:
+    st.write(f"Niami répond : {user_input[::-1]}")  # Réponse inversée pour exemple
+EOF
+
+# 3️⃣ Créer requirements.txt
+cat << 'EOF' > requirements.txt
+streamlit
+torch
+transformers
+EOF
+
+# 4️⃣ Installer les dépendances
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 5️⃣ Lancer le clone Niami
+streamlit run app.py --server.port 8501 --server.address 0.0.0.0
